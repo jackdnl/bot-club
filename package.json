@@ -11,14 +11,14 @@
     "preview": "npm run build && wrangler dev",
     "typecheck": "tsc -p tsconfig.app.json && tsc -p tsconfig.worker.json",
     "test": "vitest run",
-    "check": "npm run typecheck && npm test && npm run build",
-    "cf-typegen": "wrangler types",
+    "check": "wrangler types --strict-vars=false --check && npm run typecheck && npm test && npm run build",
+    "cf-typegen": "wrangler types --strict-vars=false",
     "deploy": "npm run check && wrangler deploy"
   },
   "devDependencies": {
     "typescript": "^7.0.2",
     "vite": "^8.3.2",
     "vitest": "^5.0.3",
-    "wrangler": "^4.146.0"
+    "wrangler": "^4.173.1"
   }
 }
